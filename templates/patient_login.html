@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Login | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<div style="
+    min-height:75vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px 20px;
+">
+
+    <div style="
+        width:100%;
+        max-width:460px;
+    ">
+
+        <!-- ICON -->
+
+        <div style="
+            width:72px;
+            height:72px;
+            margin:0 auto 18px;
+            border-radius:20px;
+            background:#eff6ff;
+            color:#2563eb;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:30px;
+        ">
+
+            <i class="fa-solid fa-user"></i>
+
+        </div>
+
+
+        <!-- HEADER -->
+
+        <div style="
+            text-align:center;
+            margin-bottom:28px;
+        ">
+
+            <span style="
+                font-size:11px;
+                font-weight:800;
+                letter-spacing:1.2px;
+                color:#2563eb;
+            ">
+                CERVISCAN AI • PATIENT PORTAL
+            </span>
+
+            <h1 style="
+                margin:8px 0 8px;
+                color:#0f172a;
+            ">
+                Patient Login
+            </h1>
+
+            <p style="
+                margin:0;
+                color:#64748b;
+                line-height:1.6;
+            ">
+                Access your cervical cell analysis results,
+                reports and previous records.
+            </p>
+
+        </div>
+
+
+        <!-- LOGIN CARD -->
+
+        <div style="
+            background:#ffffff;
+            border:1px solid #e2e8f0;
+            border-radius:20px;
+            padding:30px;
+            box-shadow:0 12px 35px rgba(15,23,42,.07);
+        ">
+
+            <form
+                method="POST"
+                action="{{ url_for('patient_login') }}"
+            >
+
+                <!-- PATIENT ID -->
+
+                <div style="
+                    margin-bottom:20px;
+                ">
+
+                    <label
+                        for="patient_id"
+                        style="
+                            display:block;
+                            margin-bottom:8px;
+                            font-size:13px;
+                            font-weight:700;
+                            color:#334155;
+                        "
+                    >
+                        Patient ID
+                    </label>
+
+                    <div style="
+                        position:relative;
+                    ">
+
+                        <i
+                            class="fa-solid fa-id-card"
+                            style="
+                                position:absolute;
+                                left:15px;
+                                top:50%;
+                                transform:translateY(-50%);
+                                color:#94a3b8;
+                            "
+                        ></i>
+
+                        <input
+                            id="patient_id"
+                            type="text"
+                            name="patient_id"
+                            placeholder="e.g. CS-00001"
+                            autocomplete="username"
+                            required
+                            style="
+                                width:100%;
+                                box-sizing:border-box;
+                                padding:13px 15px 13px 43px;
+                                border:1px solid #cbd5e1;
+                                border-radius:10px;
+                                outline:none;
+                                font-size:14px;
+                            "
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div style="
+                    margin-bottom:24px;
+                ">
+
+                    <label
+                        for="phone"
+                        style="
+                            display:block;
+                            margin-bottom:8px;
+                            font-size:13px;
+                            font-weight:700;
+                            color:#334155;
+                        "
+                    >
+                        Contact Number
+                    </label>
+
+                    <div style="
+                        position:relative;
+                    ">
+
+                        <i
+                            class="fa-solid fa-phone"
+                            style="
+                                position:absolute;
+                                left:15px;
+                                top:50%;
+                                transform:translateY(-50%);
+                                color:#94a3b8;
+                            "
+                        ></i>
+
+                        <input
+                            id="phone"
+                            type="tel"
+                            name="phone"
+                            placeholder="Enter registered contact number"
+                            autocomplete="tel"
+                            required
+                            style="
+                                width:100%;
+                                box-sizing:border-box;
+                                padding:13px 15px 13px 43px;
+                                border:1px solid #cbd5e1;
+                                border-radius:10px;
+                                outline:none;
+                                font-size:14px;
+                            "
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    style="
+                        width:100%;
+                        border:none;
+                        border-radius:11px;
+                        padding:14px;
+                        background:#2563eb;
+                        color:#ffffff;
+                        font-size:14px;
+                        font-weight:700;
+                        cursor:pointer;
+                    "
+                >
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    &nbsp; Sign In to Patient Portal
+
+                </button>
+
+            </form>
+
+
+            <!-- INFORMATION -->
+
+            <div style="
+                margin-top:20px;
+                padding:14px 16px;
+                background:#f8fafc;
+                border-radius:10px;
+                display:flex;
+                gap:10px;
+                align-items:flex-start;
+            ">
+
+                <i
+                    class="fa-solid fa-circle-info"
+                    style="
+                        color:#2563eb;
+                        margin-top:2px;
+                    "
+                ></i>
+
+                <p style="
+                    margin:0;
+                    color:#64748b;
+                    font-size:12px;
+                    line-height:1.6;
+                ">
+                    Use the Patient ID and contact number
+                    provided during your registration by the doctor.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DOCTOR LINK -->
+
+        <div style="
+            text-align:center;
+            margin-top:22px;
+        ">
+
+            <span style="
+                color:#94a3b8;
+                font-size:13px;
+            ">
+                Are you a doctor?
+            </span>
+
+            <a
+                href="{{ url_for('login') }}"
+                style="
+                    margin-left:5px;
+                    color:#2563eb;
+                    text-decoration:none;
+                    font-size:13px;
+                    font-weight:700;
+                "
+            >
+                Doctor Login
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

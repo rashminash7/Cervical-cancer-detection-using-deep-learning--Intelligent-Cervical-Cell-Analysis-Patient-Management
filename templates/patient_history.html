@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Case | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width:1200px;
+    margin:0 auto;
+">
+
+    <!-- HEADER -->
+
+    <div style="
+        margin-bottom:28px;
+    ">
+
+        <a
+            href="{{ url_for('prediction.history') }}"
+            style="
+                text-decoration:none;
+                color:#64748b;
+                font-size:13px;
+                font-weight:600;
+            "
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Patient History
+
+        </a>
+
+
+        <div style="
+            margin-top:18px;
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-start;
+            gap:20px;
+            flex-wrap:wrap;
+        ">
+
+            <div>
+
+                <span style="
+                    font-size:11px;
+                    font-weight:800;
+                    letter-spacing:1px;
+                    color:#2563eb;
+                ">
+                    PATIENT RECORD
+                </span>
+
+                <h1 style="
+                    margin:7px 0 5px;
+                    color:#0f172a;
+                ">
+                    {{ patient.name }}
+                </h1>
+
+                <p style="
+                    margin:0;
+                    color:#64748b;
+                ">
+                    Patient ID: <strong>{{ patient.patient_id }}</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PATIENT DETAILS -->
+
+    <div style="
+        background:#ffffff;
+        border:1px solid #e2e8f0;
+        border-radius:16px;
+        padding:22px;
+        margin-bottom:24px;
+    ">
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+            gap:20px;
+        ">
+
+            <div>
+
+                <span style="
+                    font-size:10px;
+                    color:#94a3b8;
+                    font-weight:800;
+                    letter-spacing:.7px;
+                ">
+                    PATIENT NAME
+                </span>
+
+                <strong style="
+                    display:block;
+                    margin-top:5px;
+                    color:#0f172a;
+                ">
+                    {{ patient.name }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span style="
+                    font-size:10px;
+                    color:#94a3b8;
+                    font-weight:800;
+                    letter-spacing:.7px;
+                ">
+                    AGE
+                </span>
+
+                <strong style="
+                    display:block;
+                    margin-top:5px;
+                    color:#0f172a;
+                ">
+                    {{ patient.age or "—" }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span style="
+                    font-size:10px;
+                    color:#94a3b8;
+                    font-weight:800;
+                    letter-spacing:.7px;
+                ">
+                    GENDER
+                </span>
+
+                <strong style="
+                    display:block;
+                    margin-top:5px;
+                    color:#0f172a;
+                ">
+                    {{ patient.gender or "—" }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span style="
+                    font-size:10px;
+                    color:#94a3b8;
+                    font-weight:800;
+                    letter-spacing:.7px;
+                ">
+                    CONTACT
+                </span>
+
+                <strong style="
+                    display:block;
+                    margin-top:5px;
+                    color:#0f172a;
+                ">
+                    {{ patient.phone or "—" }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANALYSIS HISTORY -->
+
+    <div style="
+        margin-bottom:15px;
+    ">
+
+        <span style="
+            font-size:11px;
+            font-weight:800;
+            color:#2563eb;
+            letter-spacing:1px;
+        ">
+            ANALYSIS HISTORY
+        </span>
+
+        <h2 style="
+            margin:5px 0;
+            color:#0f172a;
+        ">
+            Previous AI Analyses
+        </h2>
+
+    </div>
+
+
+    {% if analyses %}
+
+        <div style="
+            display:grid;
+            gap:14px;
+        ">
+
+            {% for analysis in analyses %}
+
+                <div style="
+                    background:#ffffff;
+                    border:1px solid #e2e8f0;
+                    border-radius:14px;
+                    padding:20px;
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    gap:20px;
+                    flex-wrap:wrap;
+                ">
+
+                    <div>
+
+                        <span style="
+                            font-size:10px;
+                            color:#94a3b8;
+                            font-weight:800;
+                            letter-spacing:.7px;
+                        ">
+                            ANALYSIS #{{ analysis.id }}
+                        </span>
+
+                        <h3 style="
+                            margin:6px 0;
+                            color:#0f172a;
+                        ">
+                            {{ analysis.predicted_class or "Analysis Completed" }}
+                        </h3>
+
+                        <span style="
+                            font-size:12px;
+                            color:#64748b;
+                        ">
+                            {{ analysis.created_at.strftime("%d %b %Y, %I:%M %p") }}
+                        </span>
+
+                    </div>
+
+
+                    <div style="
+                        display:flex;
+                        align-items:center;
+                        gap:25px;
+                    ">
+
+                        <div>
+
+                            <span style="
+                                display:block;
+                                font-size:10px;
+                                color:#94a3b8;
+                                font-weight:800;
+                            ">
+                                CONFIDENCE
+                            </span>
+
+                            <strong style="
+                                font-size:18px;
+                                color:#2563eb;
+                            ">
+                                {{ analysis.confidence }}%
+                            </strong>
+
+                        </div>
+
+
+                        <div style="
+                            width:42px;
+                            height:42px;
+                            border-radius:11px;
+                            background:#eff6ff;
+                            color:#2563eb;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                        ">
+
+                            <i class="fa-solid fa-microscope"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div style="
+            background:#ffffff;
+            border:1px solid #e2e8f0;
+            border-radius:16px;
+            padding:45px;
+            text-align:center;
+        ">
+
+            <i
+                class="fa-solid fa-microscope"
+                style="
+                    font-size:30px;
+                    color:#94a3b8;
+                    margin-bottom:15px;
+                "
+            ></i>
+
+            <h3 style="
+                margin:0 0 7px;
+                color:#0f172a;
+            ">
+                No Analyses Yet
+            </h3>
+
+            <p style="
+                margin:0;
+                color:#64748b;
+            ">
+                This patient does not have any completed analyses.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

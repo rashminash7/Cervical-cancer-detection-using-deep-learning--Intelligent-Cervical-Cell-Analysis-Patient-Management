@@ -1,0 +1,921 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-microscope"></i>
+            </div>
+
+            <div>
+                <h2>CerviScan AI</h2>
+                <span>Clinical AI Platform</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <!-- DASHBOARD -->
+
+            <a href="{{ url_for('dashboard') }}"
+               class="sidebar-item active">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <!-- NEW ANALYSIS -->
+
+            <a href="{{ url_for('prediction.new_analysis') }}"
+               class="sidebar-item">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                <span>New Analysis</span>
+
+            </a>
+
+
+            <!-- PATIENT HISTORY -->
+
+            <a href="{{ url_for('prediction.history') }}"
+               class="sidebar-item">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>Patient History</span>
+
+            </a>
+
+
+            <!-- CURRENT ANALYSIS -->
+
+            {% if session.get("analysis") %}
+
+            <a href="{{ url_for('prediction.analysis') }}"
+               class="sidebar-item">
+
+                <i class="fa-solid fa-microscope"></i>
+
+                <span>Analysis Center</span>
+
+            </a>
+
+
+            <a href="{{ url_for('prediction.classification') }}"
+               class="sidebar-item">
+
+                <i class="fa-solid fa-dna"></i>
+
+                <span>AI Classification</span>
+
+            </a>
+
+
+            <a href="{{ url_for('prediction.cell_analysis') }}"
+               class="sidebar-item">
+
+                <i class="fa-solid fa-ruler-combined"></i>
+
+                <span>Cell Morphology</span>
+
+            </a>
+
+
+            <a href="{{ url_for('prediction.explainability') }}"
+               class="sidebar-item">
+
+                <i class="fa-solid fa-fire"></i>
+
+                <span>AI Explainability</span>
+
+            </a>
+
+
+            <a href="{{ url_for('prediction.report') }}"
+               class="sidebar-item">
+
+                <i class="fa-solid fa-file-medical"></i>
+
+                <span>Clinical Report</span>
+
+            </a>
+
+            {% endif %}
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}"
+               class="sidebar-item logout-item">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div>
+
+                <span class="dashboard-label">
+                    CERVISCAN AI
+                </span>
+
+                <h1>
+                    Doctor Dashboard
+                </h1>
+
+                <p class="dashboard-subtitle">
+                    AI-assisted cervical cell analysis and screening
+                    workspace
+                </p>
+
+            </div>
+
+
+            <div class="doctor">
+
+                <div class="doctor-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ session.get("user_name", "Doctor") }}
+                    </strong>
+
+                    <small>
+                        Healthcare Professional
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             NEW SCAN HERO
+        ====================================================== -->
+
+        <div class="dashboard-hero">
+
+            <div>
+
+                <span class="hero-label">
+                    AI-POWERED SCREENING
+                </span>
+
+                <h2>
+                    Analyze a Cervical Cell Image
+                </h2>
+
+                <p>
+                    Upload a Pap smear microscope image and access
+                    AI classification, cell morphology, Grad-CAM
+                    explainability and a clinical analysis report.
+                </p>
+
+            </div>
+
+
+            <a href="{{ url_for('prediction.new_analysis') }}"
+               class="hero-action">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Start New Analysis
+
+            </a>
+
+        </div>
+
+
+        <!-- =====================================================
+             QUICK STATISTICS
+        ====================================================== -->
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:16px;
+            margin-bottom:28px;
+        ">
+
+            <!-- PATIENTS -->
+
+            <div style="
+                background:#ffffff;
+                border:1px solid #e2e8f0;
+                border-radius:16px;
+                padding:20px;
+                display:flex;
+                align-items:center;
+                gap:15px;
+            ">
+
+                <div style="
+                    width:48px;
+                    height:48px;
+                    border-radius:13px;
+                    background:#eff6ff;
+                    color:#2563eb;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:20px;
+                ">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+                <div>
+
+                    <span style="
+                        display:block;
+                        font-size:10px;
+                        font-weight:800;
+                        letter-spacing:.7px;
+                        color:#94a3b8;
+                    ">
+                        PATIENTS
+                    </span>
+
+                    <strong style="
+                        display:block;
+                        margin-top:3px;
+                        font-size:24px;
+                        color:#0f172a;
+                    ">
+                        {{ patient_count|default(0) }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYSES -->
+
+            <div style="
+                background:#ffffff;
+                border:1px solid #e2e8f0;
+                border-radius:16px;
+                padding:20px;
+                display:flex;
+                align-items:center;
+                gap:15px;
+            ">
+
+                <div style="
+                    width:48px;
+                    height:48px;
+                    border-radius:13px;
+                    background:#f5f3ff;
+                    color:#7c3aed;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:20px;
+                ">
+
+                    <i class="fa-solid fa-microscope"></i>
+
+                </div>
+
+                <div>
+
+                    <span style="
+                        display:block;
+                        font-size:10px;
+                        font-weight:800;
+                        letter-spacing:.7px;
+                        color:#94a3b8;
+                    ">
+                        TOTAL ANALYSES
+                    </span>
+
+                    <strong style="
+                        display:block;
+                        margin-top:3px;
+                        font-size:24px;
+                        color:#0f172a;
+                    ">
+                        {{ analysis_count|default(0) }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTORY -->
+
+            <a href="{{ url_for('prediction.history') }}"
+               style="
+                   text-decoration:none;
+                   background:#ffffff;
+                   border:1px solid #e2e8f0;
+                   border-radius:16px;
+                   padding:20px;
+                   display:flex;
+                   align-items:center;
+                   gap:15px;
+                   transition:.2s;
+               ">
+
+                <div style="
+                    width:48px;
+                    height:48px;
+                    border-radius:13px;
+                    background:#f0fdf4;
+                    color:#16a34a;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:20px;
+                ">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                </div>
+
+                <div>
+
+                    <span style="
+                        display:block;
+                        font-size:10px;
+                        font-weight:800;
+                        letter-spacing:.7px;
+                        color:#94a3b8;
+                    ">
+                        RECORDS
+                    </span>
+
+                    <strong style="
+                        display:block;
+                        margin-top:3px;
+                        font-size:15px;
+                        color:#0f172a;
+                    ">
+                        View Patient History
+                    </strong>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- =====================================================
+             CURRENT ANALYSIS
+        ====================================================== -->
+
+        {% if session.get("analysis") %}
+
+        {% set current = session.get("analysis") %}
+        {% set result = current.result %}
+
+
+        <div class="section-heading dashboard-section-heading">
+
+            <div>
+
+                <span>
+                    CURRENT CASE
+                </span>
+
+                <h2>
+                    Analysis Workspace
+                </h2>
+
+                <p>
+                    Open any module below to explore the current AI analysis.
+                </p>
+
+            </div>
+
+
+            <a href="{{ url_for('prediction.analysis') }}"
+               class="view-analysis-btn">
+
+                Open Analysis Center
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <!-- =====================================================
+             RESULT SUMMARY
+        ====================================================== -->
+
+        <div class="current-result-card">
+
+            <div class="current-result-left">
+
+                <div class="current-result-icon">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+
+                <div>
+
+                    <!-- PATIENT INFORMATION -->
+
+                    {% if current.patient_name %}
+
+                    <div style="
+                        display:flex;
+                        align-items:center;
+                        gap:10px;
+                        margin-bottom:8px;
+                        flex-wrap:wrap;
+                    ">
+
+                        <span style="
+                            font-size:11px;
+                            color:#64748b;
+                            font-weight:700;
+                            letter-spacing:.5px;
+                        ">
+                            PATIENT
+                        </span>
+
+                        <strong style="
+                            font-size:14px;
+                            color:#0f172a;
+                        ">
+                            {{ current.patient_name }}
+                        </strong>
+
+                        {% if current.patient_code %}
+
+                        <span style="
+                            font-size:11px;
+                            color:#2563eb;
+                            background:#eff6ff;
+                            padding:4px 9px;
+                            border-radius:6px;
+                            font-weight:600;
+                        ">
+                            {{ current.patient_code }}
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <span class="result-label">
+                        AI CLASSIFICATION
+                    </span>
+
+                    <h2>
+                        {{ result.class }}
+                    </h2>
+
+
+                    {% if result.class in [
+                        "Parabasal",
+                        "Superficial-Intermediate"
+                    ] %}
+
+                    <span class="status-pill normal">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Normal Cell Pattern
+
+                    </span>
+
+                    {% elif result.class == "Metaplastic" %}
+
+                    <span class="status-pill benign">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        Benign Cell Change
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="status-pill abnormal">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        Abnormal Cell Pattern
+
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="current-confidence">
+
+                <span>
+                    MODEL CONFIDENCE
+                </span>
+
+                <strong>
+                    {{ result.confidence }}%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ANALYSIS MODULES
+        ====================================================== -->
+
+        <div class="analysis-module-grid">
+
+
+            <!-- CLASSIFICATION -->
+
+            <a href="{{ url_for('prediction.classification') }}"
+               class="analysis-module-card">
+
+                <div class="module-icon blue">
+                    <i class="fa-solid fa-dna"></i>
+                </div>
+
+                <div class="module-content">
+
+                    <span>
+                        MODULE 01
+                    </span>
+
+                    <h3>
+                        AI Classification
+                    </h3>
+
+                    <p>
+                        View predicted cell category, confidence
+                        and complete probability distribution.
+                    </p>
+
+                </div>
+
+                <div class="module-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- MORPHOLOGY -->
+
+            <a href="{{ url_for('prediction.cell_analysis') }}"
+               class="analysis-module-card">
+
+                <div class="module-icon purple">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                </div>
+
+                <div class="module-content">
+
+                    <span>
+                        MODULE 02
+                    </span>
+
+                    <h3>
+                        Cell Morphology
+                    </h3>
+
+                    <p>
+                        Explore estimated area, perimeter, diameter,
+                        circularity and cell dimensions.
+                    </p>
+
+                </div>
+
+                <div class="module-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- EXPLAINABILITY -->
+
+            <a href="{{ url_for('prediction.explainability') }}"
+               class="analysis-module-card featured">
+
+                <div class="module-icon orange">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+
+                <div class="module-content">
+
+                    <span>
+                        MODULE 03
+                    </span>
+
+                    <h3>
+                        AI Explainability
+                    </h3>
+
+                    <p>
+                        Visualize the regions that influenced the
+                        AI prediction using Grad-CAM.
+                    </p>
+
+                </div>
+
+                <div class="module-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- REPORT -->
+
+            <a href="{{ url_for('prediction.report') }}"
+               class="analysis-module-card">
+
+                <div class="module-icon green">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+
+                <div class="module-content">
+
+                    <span>
+                        MODULE 04
+                    </span>
+
+                    <h3>
+                        Clinical Analysis Report
+                    </h3>
+
+                    <p>
+                        View the structured screening impression,
+                        measurements and AI classification results.
+                    </p>
+
+                </div>
+
+                <div class="module-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </a>
+
+
+        </div>
+
+
+        <!-- =====================================================
+             QUICK VISUALIZATION
+        ====================================================== -->
+
+        <div class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span>
+                        VISUAL ANALYSIS
+                    </span>
+
+                    <h2>
+                        Image Intelligence
+                    </h2>
+
+                    <p>
+                        Quickly access the visual evidence behind
+                        the current AI prediction.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="visual-quick-grid">
+
+
+                <!-- ORIGINAL IMAGE -->
+
+                <a href="{{ url_for('prediction.explainability') }}"
+                   class="visual-card">
+
+                    <div class="visual-card-icon">
+                        <i class="fa-solid fa-image"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Original Image
+                        </h3>
+
+                        <p>
+                            View uploaded Pap smear image
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+
+                <!-- GRAD-CAM -->
+
+                <a href="{{ url_for('prediction.explainability') }}"
+                   class="visual-card heatmap-card">
+
+                    <div class="visual-card-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Grad-CAM Attention
+                        </h3>
+
+                        <p>
+                            View AI attention regions
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+
+                <!-- CELL MEASUREMENTS -->
+
+                <a href="{{ url_for('prediction.cell_analysis') }}"
+                   class="visual-card">
+
+                    <div class="visual-card-icon">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Cell Measurements
+                        </h3>
+
+                        <p>
+                            View quantitative morphology
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- =====================================================
+             EMPTY STATE
+        ====================================================== -->
+
+        <div class="empty-analysis-card">
+
+            <div class="empty-icon">
+
+                <i class="fa-solid fa-microscope"></i>
+
+            </div>
+
+            <span>
+                NO ACTIVE ANALYSIS
+            </span>
+
+            <h2>
+                Start Your First CerviScan Analysis
+            </h2>
+
+            <p>
+                Begin by entering patient information, then upload
+                the Pap smear image to generate AI classification,
+                morphology measurements, Grad-CAM visualization
+                and the clinical report.
+            </p>
+
+
+            <!-- PATIENT INFORMATION FIRST -->
+
+            <a href="{{ url_for('prediction.new_analysis') }}"
+               class="upload-btn">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Start New Analysis
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             PROJECT STATUS
+        ====================================================== -->
+
+        <div class="dashboard-footer-card">
+
+            <div>
+
+                <div class="footer-status-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        CerviScan AI Analysis Platform
+                    </strong>
+
+                    <p>
+                        AI-assisted image classification,
+                        quantitative morphology and visual
+                        explainability.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="system-status">
+
+                <i class="fa-solid fa-circle"></i>
+
+                System Ready
+
+            </span>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+{% endblock %}

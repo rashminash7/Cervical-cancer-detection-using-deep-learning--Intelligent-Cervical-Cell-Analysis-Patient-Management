@@ -1,0 +1,1330 @@
+{% extends "base.html" %}
+
+{% block title %}CerviScan AI | Cervical Cancer Detection Using Deep Learning{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================================
+   CERVISCAN AI — PREMIUM MEDICAL AI PORTAL
+   ========================================================= */
+
+.portal-shell {
+    min-height: calc(100vh - 1px);
+    background:
+        radial-gradient(circle at 82% 12%, rgba(91, 82, 235, .13), transparent 25%),
+        radial-gradient(circle at 4% 55%, rgba(48, 101, 246, .08), transparent 24%),
+        #f7f9fd;
+    color: #091a40;
+    overflow: hidden;
+    font-family: "Inter", sans-serif;
+}
+
+
+/* =========================================================
+   TOP NAVIGATION
+   ========================================================= */
+
+.cs-nav {
+    height: 76px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,.88);
+    border-bottom: 1px solid #e5eaf3;
+    backdrop-filter: blur(18px);
+    position: relative;
+    z-index: 20;
+}
+
+.cs-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.cs-brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(145deg,#245cf3,#6845df);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(61,84,225,.25);
+}
+
+.cs-brand-icon i {
+    font-size: 18px;
+}
+
+.cs-brand-name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.cs-brand-sub {
+    margin-top: 5px;
+    font-size: 7px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    color: #71809b;
+    font-weight: 700;
+}
+
+.cs-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.cs-nav-right a {
+    color: #586781;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.cs-nav-right a:hover {
+    color: #315eea;
+}
+
+.cs-nav-login {
+    padding: 11px 19px;
+    border-radius: 9px;
+    background: #0b1b40;
+    color: white !important;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.cs-hero {
+    width: 88%;
+    max-width: 1240px;
+    margin: 0 auto;
+    min-height: 435px;
+    display: grid;
+    grid-template-columns: 53% 47%;
+    align-items: center;
+    position: relative;
+}
+
+.cs-hero-copy {
+    position: relative;
+    z-index: 5;
+    padding-top: 15px;
+}
+
+.cs-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    color: #6544dc;
+    background: #f0ecff;
+    border: 1px solid #ddd4ff;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cs-kicker i {
+    font-size: 9px;
+}
+
+.cs-hero h1 {
+    margin: 17px 0 16px;
+    max-width: 700px;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(44px,5vw,68px);
+    line-height: .98;
+    letter-spacing: -3.8px;
+    font-weight: 800;
+    color: #08183c;
+}
+
+.cs-hero h1 .blue {
+    display: block;
+    background: linear-gradient(
+        90deg,
+        #6543df,
+        #3567ee,
+        #277be9
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cs-hero-description {
+    max-width: 610px;
+    color: #62718b;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.cs-tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cs-tech {
+    padding: 8px 11px;
+    background: white;
+    border: 1px solid #dce4f0;
+    border-radius: 8px;
+    color: #53627c;
+    font-size: 8.5px;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(31,50,90,.05);
+}
+
+.cs-tech i {
+    margin-right: 5px;
+    color: #3566ee;
+}
+
+
+/* =========================================================
+   RIGHT MEDICAL VISUAL
+   ========================================================= */
+
+.cs-visual {
+    height: 420px;
+    position: relative;
+}
+
+.cs-visual-panel {
+    position: absolute;
+    inset: 45px 0 25px 25px;
+    border-radius: 34px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.88),
+            rgba(237,240,255,.68)
+        );
+    border: 1px solid rgba(209,217,241,.9);
+    box-shadow: 0 25px 70px rgba(45,66,126,.10);
+    overflow: hidden;
+}
+
+.cs-visual-panel::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -180px;
+    top: -220px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(111,75,226,.18),
+        transparent 68%
+    );
+}
+
+.cs-visual-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .25;
+    background-image:
+        linear-gradient(#aeb9df 1px, transparent 1px),
+        linear-gradient(90deg,#aeb9df 1px,transparent 1px);
+    background-size: 38px 38px;
+}
+
+
+/* =========================================================
+   CELL STRUCTURE
+   ========================================================= */
+
+.cs-cell {
+    position: absolute;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle at 30% 24%,
+            #ffffff 0%,
+            #ddd5ff 9%,
+            #a28ff0 27%,
+            #6350d1 57%,
+            #27358e 100%
+        );
+    border: 2px solid rgba(255,255,255,.8);
+    box-shadow:
+        inset 15px 14px 25px rgba(255,255,255,.3),
+        inset -22px -25px 35px rgba(23,30,105,.3),
+        0 25px 55px rgba(48,55,150,.22);
+}
+
+.cs-cell::after {
+    content: "";
+    position: absolute;
+    width: 35%;
+    height: 35%;
+    left: 32.5%;
+    top: 32.5%;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle at 28% 22%,
+            #dfe5ff,
+            #6876d4 35%,
+            #273476 72%,
+            #121b55
+        );
+    box-shadow: 0 8px 17px rgba(13,26,87,.35);
+}
+
+.cs-cell-main {
+    width: 205px;
+    height: 205px;
+    top: 92px;
+    left: 29%;
+    animation: cellFloat 6s ease-in-out infinite;
+}
+
+.cs-cell-one {
+    width: 72px;
+    height: 72px;
+    top: 55px;
+    left: 10%;
+    animation: cellFloat 5s ease-in-out infinite -1s;
+}
+
+.cs-cell-two {
+    width: 91px;
+    height: 91px;
+    right: 9%;
+    top: 52px;
+    animation: cellFloat 5.5s ease-in-out infinite -2s;
+}
+
+.cs-cell-three {
+    width: 70px;
+    height: 70px;
+    right: 13%;
+    bottom: 48px;
+    animation: cellFloat 6.5s ease-in-out infinite -3s;
+}
+
+@keyframes cellFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+
+/* =========================================================
+   SCANNING LINE
+   ========================================================= */
+
+.cs-scan-line {
+    position: absolute;
+    width: 220px;
+    height: 2px;
+    left: 27%;
+    top: 190px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #6d52e8,
+        #3c78f3,
+        transparent
+    );
+    box-shadow: 0 0 15px rgba(82,84,232,.8);
+    animation: scan 4s ease-in-out infinite;
+    z-index: 8;
+}
+
+@keyframes scan {
+    0%,100% {
+        transform: translateY(-65px);
+        opacity: 0;
+    }
+    20%,75% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(65px);
+    }
+}
+
+
+/* =========================================================
+   AI STATUS CARD
+   ========================================================= */
+
+.cs-ai-status {
+    position: absolute;
+    left: 25px;
+    bottom: 28px;
+    z-index: 10;
+    width: 185px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.91);
+    border: 1px solid #dce4f1;
+    box-shadow: 0 15px 35px rgba(32,48,90,.12);
+    backdrop-filter: blur(15px);
+}
+
+.cs-status-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cs-status-title {
+    font-size: 9px;
+    font-weight: 800;
+    color: #12234a;
+}
+
+.cs-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00b57d;
+    box-shadow: 0 0 10px rgba(0,181,125,.8);
+    animation: statusPulse 1.7s infinite;
+}
+
+@keyframes statusPulse {
+    50% {
+        transform: scale(1.35);
+        opacity: .65;
+    }
+}
+
+.cs-status-text {
+    margin-top: 6px;
+    color: #73819a;
+    font-size: 7.5px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   WORKFLOW STRIP
+   ========================================================= */
+
+.cs-workflow {
+    width: 88%;
+    max-width: 1080px;
+    margin: -8px auto 30px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    background: white;
+    border: 1px solid #dfe6f1;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(25,45,90,.06);
+    overflow: hidden;
+    position: relative;
+    z-index: 8;
+}
+
+.cs-step {
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-right: 1px solid #e8edf4;
+}
+
+.cs-step:last-child {
+    border-right: 0;
+}
+
+.cs-step-number {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3866e8;
+    background: #eef3ff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.cs-step strong {
+    display: block;
+    color: #102047;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.cs-step span {
+    display: block;
+    margin-top: 3px;
+    color: #8190a7;
+    font-size: 7.5px;
+}
+
+
+/* =========================================================
+   PORTAL AREA
+   ========================================================= */
+
+.cs-portals {
+    width: 88%;
+    max-width: 1080px;
+    margin: 0 auto 45px;
+}
+
+.cs-section-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.cs-section-heading small {
+    color: #6475a0;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.cs-section-heading h2 {
+    margin: 6px 0 5px;
+    font-family: "Poppins",sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #0b1c43;
+}
+
+.cs-section-heading p {
+    margin: 0;
+    color: #8190a8;
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   PORTAL CARDS
+   ========================================================= */
+
+.cs-portal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.cs-portal {
+    position: relative;
+    min-height: 260px;
+    padding: 29px;
+    border-radius: 22px;
+    overflow: hidden;
+    text-decoration: none;
+    background: white;
+    border: 1px solid #dce4ef;
+    box-shadow: 0 18px 45px rgba(23,42,83,.08);
+    transition: .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.cs-portal:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 30px 65px rgba(23,42,83,.14);
+}
+
+.cs-portal.doctor {
+    border-top: 3px solid #7145e5;
+}
+
+.cs-portal.patient {
+    border-top: 3px solid #00a77a;
+}
+
+.cs-portal::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -120px;
+    top: -140px;
+    border-radius: 50%;
+    transition: .5s ease;
+}
+
+.cs-portal.doctor::after {
+    background: radial-gradient(
+        circle,
+        rgba(113,69,229,.13),
+        transparent 68%
+    );
+}
+
+.cs-portal.patient::after {
+    background: radial-gradient(
+        circle,
+        rgba(0,167,122,.13),
+        transparent 68%
+    );
+}
+
+.cs-portal:hover::after {
+    transform: scale(1.4);
+}
+
+
+/* card content */
+
+.cs-portal-content {
+    position: relative;
+    z-index: 5;
+}
+
+.cs-portal-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cs-portal-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.doctor .cs-portal-icon {
+    color: #7044df;
+    background: #f0eaff;
+}
+
+.patient .cs-portal-icon {
+    color: #009c72;
+    background: #e4f9f1;
+}
+
+.cs-portal-label {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.doctor .cs-portal-label {
+    color: #7044df;
+}
+
+.patient .cs-portal-label {
+    color: #009c72;
+}
+
+.cs-portal h3 {
+    margin: 4px 0 0;
+    color: #0a1b42;
+    font-family: "Poppins",sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.cs-portal-description {
+    margin: 18px 0;
+    max-width: 490px;
+    color: #61708a;
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+.cs-portal-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.cs-feature {
+    padding: 7px 9px;
+    border-radius: 7px;
+    background: #f8faff;
+    border: 1px solid #e1e7f0;
+    color: #62708a;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.cs-feature i {
+    margin-right: 4px;
+}
+
+.doctor .cs-feature i {
+    color: #7145df;
+}
+
+.patient .cs-feature i {
+    color: #009d73;
+}
+
+.cs-enter {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 8.5px;
+    font-weight: 800;
+    transition: .3s ease;
+}
+
+.doctor .cs-enter {
+    background: #f0eaff;
+    color: #6840d5;
+}
+
+.patient .cs-enter {
+    background: #e3f8f0;
+    color: #008e68;
+}
+
+.cs-portal:hover .cs-enter {
+    transform: translateX(6px);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.cs-footer {
+    min-height: 82px;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #071a48;
+    color: white;
+}
+
+.cs-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-footer-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.1);
+}
+
+.cs-footer strong {
+    display: block;
+    font-size: 10px;
+}
+
+.cs-footer small {
+    color: #a9b8d4;
+    font-size: 7px;
+}
+
+.cs-footer-links {
+    display: flex;
+    gap: 25px;
+    color: #b4c2dc;
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width:900px) {
+
+    .cs-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 35px;
+    }
+
+    .cs-hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cs-tech-row {
+        justify-content: center;
+    }
+
+    .cs-visual {
+        height: 350px;
+    }
+
+    .cs-workflow {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cs-step:nth-child(2) {
+        border-right: 0;
+    }
+
+    .cs-portal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media(max-width:650px) {
+
+    .cs-nav-right a:not(.cs-nav-login) {
+        display: none;
+    }
+
+    .cs-hero h1 {
+        font-size: 42px;
+        letter-spacing: -2.5px;
+    }
+
+    .cs-visual-panel {
+        inset: 30px 0 20px 0;
+    }
+
+    .cs-cell-main {
+        width: 150px;
+        height: 150px;
+        left: 29%;
+    }
+
+    .cs-workflow {
+        grid-template-columns: 1fr;
+    }
+
+    .cs-step {
+        border-right: 0;
+        border-bottom: 1px solid #e8edf4;
+    }
+
+    .cs-footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .cs-footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+</style>
+
+
+<div class="portal-shell">
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header class="cs-nav">
+
+        <a href="{{ url_for('home') }}" class="cs-brand">
+
+            <div class="cs-brand-icon">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <div>
+                <div class="cs-brand-name">
+                    CerviScan AI
+                </div>
+
+                <div class="cs-brand-sub">
+                    Cervical Cancer Detection Using Deep Learning
+                </div>
+            </div>
+
+        </a>
+
+
+        <nav class="cs-nav-right">
+
+            <a href="#technology">
+                Technology
+            </a>
+
+            <a href="#workflow">
+                How It Works
+            </a>
+
+            <a href="#portals">
+                Access
+            </a>
+
+            <a href="{{ url_for('login') }}"
+               class="cs-nav-login">
+
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                Sign In
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="cs-hero" id="technology">
+
+
+        <div class="cs-hero-copy">
+
+            <div class="cs-kicker">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                AI-Powered Healthcare
+
+            </div>
+
+
+            <h1>
+
+                Cervical Cancer
+
+                <span class="blue">
+                    Detection Using Deep Learning
+                </span>
+
+            </h1>
+
+
+            <p class="cs-hero-description">
+
+                CerviScan AI is an intelligent cervical cell
+                screening system designed to analyze Pap smear
+                images using deep learning, classify cellular
+                abnormalities, provide visual AI explainability,
+                measure cell morphology and generate structured
+                clinical reports.
+
+            </p>
+
+
+            <div class="cs-tech-row">
+
+                <span class="cs-tech">
+                    <i class="fa-solid fa-brain"></i>
+                    Deep Learning
+                </span>
+
+                <span class="cs-tech">
+                    <i class="fa-solid fa-microscope"></i>
+                    Pap Smear Analysis
+                </span>
+
+                <span class="cs-tech">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    AI Classification
+                </span>
+
+                <span class="cs-tech">
+                    <i class="fa-solid fa-file-medical"></i>
+                    Clinical Reports
+                </span>
+
+                <span class="cs-tech">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure Access
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MEDICAL VISUAL
+        ================================================== -->
+
+        <div class="cs-visual">
+
+            <div class="cs-visual-panel">
+
+                <div class="cs-visual-grid"></div>
+
+                <div class="cs-cell cs-cell-one"></div>
+
+                <div class="cs-cell cs-cell-main"></div>
+
+                <div class="cs-cell cs-cell-two"></div>
+
+                <div class="cs-cell cs-cell-three"></div>
+
+                <div class="cs-scan-line"></div>
+
+                <div class="cs-ai-status">
+
+                    <div class="cs-status-top">
+
+                        <span class="cs-status-title">
+                            AI Screening Engine
+                        </span>
+
+                        <span class="cs-status-dot"></span>
+
+                    </div>
+
+                    <div class="cs-status-text">
+                        Deep learning analysis environment
+                        ready for cervical cell screening.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         WORKFLOW
+    ====================================================== -->
+
+    <section class="cs-workflow" id="workflow">
+
+
+        <div class="cs-step">
+
+            <div class="cs-step-number">
+                01
+            </div>
+
+            <div>
+                <strong>Patient Record</strong>
+                <span>Secure patient information</span>
+            </div>
+
+        </div>
+
+
+        <div class="cs-step">
+
+            <div class="cs-step-number">
+                02
+            </div>
+
+            <div>
+                <strong>Pap Smear Image</strong>
+                <span>Upload cellular image</span>
+            </div>
+
+        </div>
+
+
+        <div class="cs-step">
+
+            <div class="cs-step-number">
+                03
+            </div>
+
+            <div>
+                <strong>Deep Learning</strong>
+                <span>AI classification & analysis</span>
+            </div>
+
+        </div>
+
+
+        <div class="cs-step">
+
+            <div class="cs-step-number">
+                04
+            </div>
+
+            <div>
+                <strong>Clinical Report</strong>
+                <span>Results & explainability</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PORTAL SELECTION
+    ====================================================== -->
+
+    <section class="cs-portals" id="portals">
+
+
+        <div class="cs-section-heading">
+
+            <small>
+                Secure Access
+            </small>
+
+            <h2>
+                Choose Your Access Portal
+            </h2>
+
+            <p>
+                Select your role to continue to CerviScan AI
+            </p>
+
+        </div>
+
+
+        <div class="cs-portal-grid">
+
+
+            <!-- =================================================
+                 DOCTOR
+            ================================================== -->
+
+            <a
+                href="{{ url_for('login') }}"
+                class="cs-portal doctor"
+            >
+
+                <div class="cs-portal-content">
+
+                    <div class="cs-portal-head">
+
+                        <div class="cs-portal-icon">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+
+                        <div>
+
+                            <div class="cs-portal-label">
+                                Healthcare Professional
+                            </div>
+
+                            <h3>
+                                Doctor Portal
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="cs-portal-description">
+
+                        Manage patient records, register patients,
+                        upload Pap smear images, perform AI
+                        classification, inspect cell morphology,
+                        review Grad-CAM visual explanations and
+                        generate clinical reports.
+
+                    </p>
+
+
+                    <div class="cs-portal-features">
+
+                        <span class="cs-feature">
+                            <i class="fa-solid fa-users"></i>
+                            Patient Records
+                        </span>
+
+                        <span class="cs-feature">
+                            <i class="fa-solid fa-brain"></i>
+                            AI Analysis
+                        </span>
+
+                        <span class="cs-feature">
+                            <i class="fa-solid fa-microscope"></i>
+                            Morphology
+                        </span>
+
+                        <span class="cs-feature">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            Reports
+                        </span>
+
+                    </div>
+
+
+                    <div class="cs-enter">
+
+                        Enter Doctor Portal
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- =================================================
+                 PATIENT
+            ================================================== -->
+
+            <a
+                href="{{ url_for('patient_login') }}"
+                class="cs-portal patient"
+            >
+
+                <div class="cs-portal-content">
+
+                    <div class="cs-portal-head">
+
+                        <div class="cs-portal-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div>
+
+                            <div class="cs-portal-label">
+                                Patient Access
+                            </div>
+
+                            <h3>
+                                Patient Portal
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="cs-portal-description">
+
+                        Securely access your cervical cell analysis
+                        results, screening information, clinical
+                        reports and previous analysis history from
+                        one convenient patient portal.
+
+                    </p>
+
+
+                    <div class="cs-portal-features">
+
+                        <span class="cs-feature">
+                            <i class="fa-solid fa-chart-line"></i>
+                            Results
+                        </span>
+
+                        <span class="cs-feature">
+                            <i class="fa-solid fa-file-medical"></i>
+                            Reports
+                        </span>
+
+                        <span class="cs-feature">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            History
+                        </span>
+
+                        <span class="cs-feature">
+                            <i class="fa-solid fa-lock"></i>
+                            Secure
+                        </span>
+
+                    </div>
+
+
+                    <div class="cs-enter">
+
+                        Enter Patient Portal
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="cs-footer">
+
+        <div class="cs-footer-brand">
+
+            <div class="cs-footer-logo">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <div>
+
+                <strong>
+                    CerviScan AI
+                </strong>
+
+                <small>
+                    Cervical Cancer Detection Using Deep Learning
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="cs-footer-links">
+
+            <span>
+                <i class="fa-solid fa-lock"></i>
+                Secure Portal
+            </span>
+
+            <span>
+                <i class="fa-solid fa-microscope"></i>
+                Cervical Cell Analysis
+            </span>
+
+            <span>
+                <i class="fa-solid fa-file-medical"></i>
+                Digital Clinical Records
+            </span>
+
+        </div>
+
+    </footer>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Center | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<div class="analysis-hub">
+
+    <!-- HEADER -->
+    <div class="analysis-hub-header">
+
+        <div>
+            <span class="analysis-eyebrow">
+                CERVISCAN AI • DOCTOR WORKSPACE
+            </span>
+
+            <h1>Analysis Center</h1>
+
+            <p>
+                Review AI classification, cell morphology,
+                explainability and clinical reporting.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="hub-back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- RESULT SUMMARY -->
+
+    <div class="hub-result-card">
+
+        <div class="hub-result-icon">
+            <i class="fa-solid fa-microscope"></i>
+        </div>
+
+        <div class="hub-result-info">
+
+            <span>AI SCREENING RESULT</span>
+
+            {% if result.class in ["Parabasal", "Superficial-Intermediate"] %}
+
+                <h2>{{ result.class }}</h2>
+
+                <div class="result-status normal-status">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Normal cell category
+                </div>
+
+            {% elif result.class == "Metaplastic" %}
+
+                <h2>{{ result.class }}</h2>
+
+                <div class="result-status benign-status">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Benign cell category
+                </div>
+
+            {% else %}
+
+                <h2>{{ result.class }}</h2>
+
+                <div class="result-status abnormal-status">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Abnormal cell category
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="hub-confidence">
+
+            <span>AI CONFIDENCE</span>
+
+            <strong>
+                {{ result.confidence }}%
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANALYSIS OPTIONS -->
+
+    <div class="analysis-options-header">
+
+        <span>ANALYSIS TOOLS</span>
+
+        <h2>Choose an Analysis</h2>
+
+        <p>
+            Select a section below to explore this scan in detail.
+        </p>
+
+    </div>
+
+
+    <div class="analysis-options-grid">
+
+
+        <!-- CELL MORPHOLOGY -->
+
+        <a
+            href="{{ url_for(
+                'prediction.cell_analysis'
+            ) }}"
+            class="analysis-option-card">
+
+            <div class="option-icon morphology-icon">
+                <i class="fa-solid fa-dna"></i>
+            </div>
+
+            <div class="option-content">
+
+                <span class="option-number">
+                    01
+                </span>
+
+                <h3>Cell Morphology</h3>
+
+                <p>
+                    Examine cell area, nucleus characteristics,
+                    shape measurements and quantitative morphology.
+                </p>
+
+                <div class="option-link">
+                    Open Cell Analysis
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- AI EXPLAINABILITY -->
+
+        <a
+            href="{{ url_for(
+                'prediction.explainability'
+            ) }}"
+            class="analysis-option-card">
+
+            <div class="option-icon explain-icon">
+                <i class="fa-solid fa-fire"></i>
+            </div>
+
+            <div class="option-content">
+
+                <span class="option-number">
+                    02
+                </span>
+
+                <h3>AI Explainability</h3>
+
+                <p>
+                    Compare the original image with Grad-CAM,
+                    attention regions and AI-focused areas.
+                </p>
+
+                <div class="option-link">
+                    View AI Attention
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- CLASSIFICATION -->
+
+        <a
+            href="{{ url_for(
+                'prediction.classification'
+            ) }}"
+            class="analysis-option-card">
+
+            <div class="option-icon classification-icon">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+
+            <div class="option-content">
+
+                <span class="option-number">
+                    03
+                </span>
+
+                <h3>Classification</h3>
+
+                <p>
+                    Review predicted cell type, confidence score
+                    and complete class probability distribution.
+                </p>
+
+                <div class="option-link">
+                    View Classification
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- REPORT -->
+
+        <a
+            href="{{ url_for(
+                'prediction.report'
+            ) }}"
+            class="analysis-option-card">
+
+            <div class="option-icon report-icon">
+                <i class="fa-solid fa-file-medical"></i>
+            </div>
+
+            <div class="option-content">
+
+                <span class="option-number">
+                    04
+                </span>
+
+                <h3>Clinical Report</h3>
+
+                <p>
+                    Prepare a professional analysis summary
+                    containing AI results and visual findings.
+                </p>
+
+                <div class="option-link">
+                    Open Report
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- DISCLAIMER -->
+
+    <div class="hub-disclaimer">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+
+            <strong>AI Screening Information</strong>
+
+            <p>
+                CerviScan AI provides computer-assisted image
+                classification for research and screening support.
+                Results do not independently confirm or rule out
+                a clinical diagnosis.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

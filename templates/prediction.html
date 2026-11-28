@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}AI Prediction | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="login-card" style="max-width: 900px;">
+
+        <h1 class="login-title">
+            AI Analysis Result
+        </h1>
+
+        <p style="text-align:center; margin-bottom:30px;">
+            CerviScan AI has analyzed the uploaded Pap smear image.
+        </p>
+
+
+        <!-- ================= PATIENT FRIENDLY RESULT ================= -->
+
+        {% if result.class in ["Parabasal", "Superficial-Intermediate"] %}
+
+            {% set interpretation = "Normal Cell Pattern Detected" %}
+            {% set result_icon = "fa-circle-check" %}
+
+        {% elif result.class == "Metaplastic" %}
+
+            {% set interpretation = "Benign Cell Type Detected" %}
+            {% set result_icon = "fa-circle-info" %}
+
+        {% else %}
+
+            {% set interpretation = "Abnormal Cell Pattern Detected" %}
+            {% set result_icon = "fa-triangle-exclamation" %}
+
+        {% endif %}
+
+
+        <div style="
+            text-align:center;
+            padding:30px;
+            background:#f8fafc;
+            border-radius:20px;
+            margin-bottom:30px;
+        ">
+
+            <i
+                class="fa-solid {{ result_icon }}"
+                style="
+                    font-size:50px;
+                    color:#2563eb;
+                    margin-bottom:15px;
+                ">
+            </i>
+
+            <h2>
+                {{ interpretation }}
+            </h2>
+
+            <p style="font-size:18px; margin-bottom:5px;">
+                Detected cell type:
+                <strong>{{ result.class }}</strong>
+            </p>
+
+            <p style="font-size:20px;">
+                AI Confidence:
+                <strong>{{ result.confidence }}%</strong>
+            </p>
+
+        </div>
+
+
+        <!-- ================= IMAGE + GRAD-CAM ================= -->
+
+        <div style="
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:25px;
+            margin-bottom:35px;
+        ">
+
+            <!-- Original -->
+
+            <div style="
+                background:#f8fafc;
+                padding:20px;
+                border-radius:18px;
+                text-align:center;
+            ">
+
+                <h4>
+                    Original Image
+                </h4>
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + image_filename) }}"
+                    alt="Original Pap smear image"
+                    style="
+                        width:100%;
+                        max-height:350px;
+                        object-fit:contain;
+                        border-radius:12px;
+                        margin-top:15px;
+                    "
+                >
+
+            </div>
+
+
+            <!-- Grad-CAM -->
+
+            <div style="
+                background:#f8fafc;
+                padding:20px;
+                border-radius:18px;
+                text-align:center;
+            ">
+
+                <h4>
+                    AI Attention — Grad-CAM
+                </h4>
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + gradcam_filename) }}"
+                    alt="Grad-CAM visualization"
+                    style="
+                        width:100%;
+                        max-height:350px;
+                        object-fit:contain;
+                        border-radius:12px;
+                        margin-top:15px;
+                    "
+                >
+
+                <small style="
+                    display:block;
+                    margin-top:10px;
+                    color:#64748b;
+                ">
+                    Highlighted regions show areas that influenced
+                    the AI prediction.
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= PROBABILITIES ================= -->
+
+        <h4 style="margin-bottom:20px;">
+            Classification Probabilities
+        </h4>
+
+
+        {% for class_name, probability in result.probabilities.items() %}
+
+        <div style="margin-bottom:15px;">
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                margin-bottom:5px;
+            ">
+
+                <span>
+                    {{ class_name }}
+                </span>
+
+                <strong>
+                    {{ probability }}%
+                </strong>
+
+            </div>
+
+            <div style="
+                width:100%;
+                height:12px;
+                background:#e5e7eb;
+                border-radius:10px;
+                overflow:hidden;
+            ">
+
+                <div style="
+                    width:{{ probability }}%;
+                    height:100%;
+                    background:#2563eb;
+                    border-radius:10px;
+                ">
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+        <!-- ================= MEDICAL NOTE ================= -->
+
+        <div style="
+            margin-top:30px;
+            padding:18px 20px;
+            background:#eff6ff;
+            border-left:4px solid #2563eb;
+            border-radius:10px;
+        ">
+
+            <strong>
+                Important:
+            </strong>
+
+            <p style="margin:8px 0 0;">
+                This AI result is intended as a screening and
+                research aid. It does not replace professional
+                cytological evaluation or a clinical diagnosis.
+            </p>
+
+        </div>
+
+
+        <!-- ================= BUTTONS ================= -->
+
+        <a
+            href="{{ url_for('prediction.upload_scan') }}"
+            class="login-btn"
+            style="
+                display:block;
+                text-align:center;
+                margin-top:30px;
+            ">
+
+            Analyze Another Image
+
+        </a>
+
+
+        <div class="register-link">
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Classification | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<div class="analysis-hub">
+
+    <div class="analysis-hub-header">
+
+        <div>
+            <span class="analysis-eyebrow">
+                CERVISCAN AI • MODEL OUTPUT
+            </span>
+
+            <h1>Classification</h1>
+
+            <p>
+                Complete probability distribution from the trained model.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('prediction.analysis') }}"
+            class="hub-back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Analysis Center
+
+        </a>
+
+    </div>
+
+
+    <div class="hub-result-card">
+
+        <div class="hub-result-icon">
+            <i class="fa-solid fa-chart-column"></i>
+        </div>
+
+        <div class="hub-result-info">
+
+            <span>PREDICTED CELL CATEGORY</span>
+
+            <h2>{{ result.class }}</h2>
+
+            {% if result.class in ["Parabasal", "Superficial-Intermediate"] %}
+
+                <div class="result-status normal-status">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Normal cell category
+                </div>
+
+            {% elif result.class == "Metaplastic" %}
+
+                <div class="result-status benign-status">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Benign cell category
+                </div>
+
+            {% else %}
+
+                <div class="result-status abnormal-status">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Abnormal cell category
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="hub-confidence">
+
+            <span>CONFIDENCE</span>
+
+            <strong>
+                {{ result.confidence }}%
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="analysis-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span>MODEL OUTPUT</span>
+                <h2>Classification Probabilities</h2>
+            </div>
+
+        </div>
+
+
+        <div class="probability-card">
+
+            {% for class_name, probability in result.probabilities.items() %}
+
+            <div class="probability-row">
+
+                <span class="probability-name">
+                    {{ class_name }}
+                </span>
+
+                <div class="probability-track">
+
+                    <div
+                        class="probability-fill"
+                        style="width: {{ probability }}%;">
+                    </div>
+
+                </div>
+
+                <strong>
+                    {{ probability }}%
+                </strong>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <div class="hub-disclaimer">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+
+            <strong>Interpretation Notice</strong>
+
+            <p>
+                The displayed probabilities are outputs of the
+                trained image-classification model. They should
+                not be interpreted as a standalone clinical
+                diagnosis or cancer probability.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

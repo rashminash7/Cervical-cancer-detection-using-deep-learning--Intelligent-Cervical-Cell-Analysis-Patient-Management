@@ -1,0 +1,473 @@
+{% extends "base.html" %}
+
+{% block title %}AI Explainability | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<div class="analysis-hub-header">
+
+    <div>
+        <span class="analysis-eyebrow">
+            CERVISCAN AI • MODEL EXPLAINABILITY
+        </span>
+
+        <h1>AI Explainability</h1>
+
+        <p>
+            Understanding the visual regions that influenced the AI classification.
+        </p>
+    </div>
+
+    <a
+        href="{{ url_for('prediction.analysis') }}"
+        class="hub-back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        Analysis Center
+
+    </a>
+
+</div>
+
+
+<!-- =====================================================
+     PREDICTION SUMMARY
+===================================================== -->
+
+<div class="hub-result-card">
+
+    <div class="hub-result-icon">
+        <i class="fa-solid fa-brain"></i>
+    </div>
+
+    <div class="hub-result-info">
+
+        <span>AI PREDICTION</span>
+
+        <h2>{{ result.class }}</h2>
+
+        {% if result.class in ["Parabasal", "Superficial-Intermediate"] %}
+
+        <div class="result-status normal-status">
+            <i class="fa-solid fa-circle-check"></i>
+            Cell category classified within the model's normal-category group
+        </div>
+
+        {% elif result.class == "Metaplastic" %}
+
+        <div class="result-status benign-status">
+            <i class="fa-solid fa-circle-info"></i>
+            Metaplastic cell category detected
+        </div>
+
+        {% else %}
+
+        <div class="result-status abnormal-status">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Cell category requiring further review
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="hub-confidence">
+
+        <span>MODEL CONFIDENCE</span>
+
+        <strong>
+            {{ result.confidence }}%
+        </strong>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     WHAT THE AI SAW
+===================================================== -->
+
+<div class="analysis-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span>MODEL INTERPRETATION</span>
+            <h2>What Influenced the AI?</h2>
+        </div>
+
+        <div class="live-indicator">
+            <span></span>
+            Grad-CAM Available
+        </div>
+
+    </div>
+
+
+    <div class="morphology-grid">
+
+        <div class="morphology-card">
+
+            <div class="morphology-icon">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <span>Primary Prediction</span>
+
+            <strong>
+                {{ result.class }}
+            </strong>
+
+            <small>
+                Highest model probability
+            </small>
+
+        </div>
+
+
+        <div class="morphology-card">
+
+            <div class="morphology-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <span>Prediction Confidence</span>
+
+            <strong>
+                {{ result.confidence }}%
+            </strong>
+
+            <small>
+                Confidence associated with the predicted class
+            </small>
+
+        </div>
+
+
+        <div class="morphology-card">
+
+            <div class="morphology-icon">
+                <i class="fa-solid fa-fire"></i>
+            </div>
+
+            <span>Attention Method</span>
+
+            <strong>
+                Grad-CAM
+            </strong>
+
+            <small>
+                Visual model-explainability technique
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ORIGINAL + GRAD CAM
+===================================================== -->
+
+<div class="analysis-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span>VISUAL EXPLANATION</span>
+
+            <h2>Where Did the Model Look?</h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="image-analysis-grid">
+
+
+        <!-- ORIGINAL -->
+
+        <div class="image-panel">
+
+            <div class="image-panel-header">
+
+                <div>
+
+                    <i class="fa-solid fa-image"></i>
+
+                    <div>
+
+                        <h3>Original Pap Smear</h3>
+
+                        <span>
+                            Input image provided to the AI system
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="image-container">
+
+                <img
+                    src="{{ url_for(
+                        'prediction.uploaded_image',
+                        filename=image_filename
+                    ) }}"
+                    alt="Original Pap smear image"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- GRAD CAM -->
+
+        <div class="image-panel featured-panel">
+
+            <div class="image-panel-header">
+
+                <div>
+
+                    <i class="fa-solid fa-fire"></i>
+
+                    <div>
+
+                        <h3>Grad-CAM Attention Map</h3>
+
+                        <span>
+                            Regions contributing to model prediction
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <span class="ai-badge">
+                    AI
+                </span>
+
+            </div>
+
+
+            <div class="image-container">
+
+                <img
+                    src="{{ url_for(
+                        'prediction.uploaded_image',
+                        filename=gradcam_filename
+                    ) }}"
+                    alt="Grad-CAM attention visualization"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     INTERPRETATION
+===================================================== -->
+
+<div class="analysis-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span>AI INTERPRETATION</span>
+
+            <h2>How to Read This Visualization</h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="hub-disclaimer"
+         style="margin-bottom:20px;">
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+        <div>
+
+            <strong>
+                Attention regions
+            </strong>
+
+            <p>
+                The Grad-CAM visualization highlights image regions
+                that contributed more strongly to the model's prediction.
+                Warmer regions indicate comparatively higher model
+                activation, while cooler regions indicate lower activation.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="hub-disclaimer">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <div>
+
+            <strong>
+                Important interpretation
+            </strong>
+
+            <p>
+                The highlighted regions explain where the AI model
+                concentrated its learned visual features. They do not
+                represent a manually identified lesion, cancerous area,
+                or confirmed abnormal cell boundary.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODEL PROBABILITIES
+===================================================== -->
+
+<div class="analysis-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span>MODEL OUTPUT</span>
+
+            <h2>Classification Distribution</h2>
+
+        </div>
+
+    </div>
+
+
+    {% for class_name, probability in result.probabilities.items() %}
+
+    <div style="margin-bottom:18px;">
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:6px;
+        ">
+
+            <span>
+                {{ class_name }}
+            </span>
+
+            <strong>
+                {{ probability }}%
+            </strong>
+
+        </div>
+
+
+        <div style="
+            width:100%;
+            height:10px;
+            background:#e5e7eb;
+            border-radius:20px;
+            overflow:hidden;
+        ">
+
+            <div style="
+                width:{{ probability }}%;
+                height:100%;
+                background:#2563eb;
+                border-radius:20px;
+            "></div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- =====================================================
+     SAFETY
+===================================================== -->
+
+<div class="hub-disclaimer">
+
+    <i class="fa-solid fa-shield-halved"></i>
+
+    <div>
+
+        <strong>
+            Clinical Interpretation Notice
+        </strong>
+
+        <p>
+            CerviScan AI is an AI-assisted screening and research
+            system. Grad-CAM visualizations describe model attention
+            and should not be interpreted independently as a clinical
+            diagnosis. Final interpretation should be performed by
+            a qualified healthcare professional.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ACTIONS
+===================================================== -->
+
+<div style="
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    margin-top:30px;
+    flex-wrap:wrap;
+">
+
+    <a
+        href="{{ url_for('prediction.cell_analysis') }}"
+        class="login-btn"
+        style="text-decoration:none;">
+
+        <i class="fa-solid fa-dna"></i>
+        Cell Morphology
+
+    </a>
+
+
+    <a
+        href="{{ url_for('prediction.report') }}"
+        class="login-btn"
+        style="text-decoration:none;">
+
+        <i class="fa-solid fa-file-medical"></i>
+        Clinical Report
+
+    </a>
+
+</div>
+
+{% endblock %}

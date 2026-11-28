@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="login-card">
+
+        <h1 class="login-title">
+            Create Account
+        </h1>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="mb-4">
+
+                <label>Full Name</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="doctor@example.com"
+                        required>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        id="registerPassword"
+                        type="password"
+                        name="password"
+                        placeholder="Create password"
+                        required>
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <div class="register-link">
+
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">
+                Sign In
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

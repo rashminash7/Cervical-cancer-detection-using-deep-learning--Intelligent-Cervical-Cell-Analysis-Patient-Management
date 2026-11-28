@@ -1,0 +1,695 @@
+{% extends "base.html" %}
+
+{% block title %}CerviScan AI{% endblock %}
+
+{% block content %}
+
+{% include "components/navbar.html" %}
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="hero-badge">
+                    AI Powered Healthcare Platform
+                </span>
+
+                <h1 class="hero-title">
+                    Cervical Cancer Detection
+                    Using Deep Learning
+                </h1>
+
+                <h4 class="hero-subtitle">
+                    CerviScan AI
+                </h4>
+
+                <p class="hero-text">
+
+                    CerviScan AI is an intelligent clinical decision support
+                    system that assists healthcare professionals in detecting
+                    cervical cancer from Pap smear images using deep learning.
+                    The platform delivers rapid predictions, confidence scores,
+                    Grad-CAM visualization and downloadable diagnostic reports.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#features" class="btn btn-primary-custom">
+                        Explore Features
+                    </a>
+
+                    <a href="#about" class="btn btn-secondary-custom">
+                        Learn More
+                    </a>
+
+                </div>
+
+                <div class="hero-metrics">
+
+                    <div class="metric">
+                        <h3>95%</h3>
+                        <span>Model Accuracy</span>
+                    </div>
+
+                    <div class="metric">
+                        <h3>5</h3>
+                        <span>Disease Classes</span>
+                    </div>
+
+                    <div class="metric">
+                        <h3>24×7</h3>
+                        <span>AI Assistance</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="medical-illustration">
+
+                    <div class="pulse-circle"></div>
+
+                    <div class="main-card">
+
+                        <div class="card-header-custom">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <div class="card-body-custom">
+
+                            <i class="fa-solid fa-microscope hero-icon"></i>
+
+                            <h3>CerviScan AI</h3>
+
+                            <p>Deep Learning Analysis</p>
+
+                            <div class="status-card">
+
+                                <span>Prediction</span>
+
+                                <strong>Normal Cell</strong>
+
+                            </div>
+
+                            <div class="status-card">
+
+                                <span>Confidence</span>
+
+                                <strong>97.8%</strong>
+
+                            </div>
+
+                            <div class="status-card">
+
+                                <span>Grad-CAM</span>
+
+                                <strong>Generated</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-box float-left">
+
+                        <i class="fa-solid fa-heart-pulse"></i>
+
+                        <div>
+
+                            <h6>Early Detection</h6>
+
+                            <small>Improves Diagnosis</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-box float-right">
+
+                        <i class="fa-solid fa-file-waveform"></i>
+
+                        <div>
+
+                            <h6>PDF Report</h6>
+
+                            <small>Generated Instantly</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+</section>
+
+<!-- ================= WHY CERVISCAN ================= -->
+
+<section class="why-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Why Choose CerviScan AI?</h2>
+
+            <p>
+                Combining Artificial Intelligence with medical expertise
+                for faster, smarter and more reliable cervical cancer
+                screening.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Traditional -->
+
+            <div class="col-lg-6">
+
+                <div class="compare-card traditional">
+
+                    <div class="compare-title">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                        Traditional Screening
+
+                    </div>
+
+                    <ul>
+
+                        <li>Manual microscopic examination</li>
+                        <li>Time-consuming diagnosis</li>
+                        <li>Observer variation between specialists</li>
+                        <li>Paper-based reporting</li>
+                        <li>Limited visual explanation</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- AI -->
+
+            <div class="col-lg-6">
+
+                <div class="compare-card ai">
+
+                    <div class="compare-title">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        CerviScan AI
+
+                    </div>
+
+                    <ul>
+
+                        <li>AI-assisted image analysis</li>
+                        <li>Prediction within seconds</li>
+                        <li>EfficientNetB0 deep learning model</li>
+                        <li>Automatic PDF report generation</li>
+                        <li>Explainable AI with Grad-CAM</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section" id="features">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Core Features</h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    <h4>AI Prediction</h4>
+
+                    <p>
+                        Detect cervical cell abnormalities using a trained
+                        EfficientNetB0 deep learning model.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="fa-solid fa-image"></i>
+
+                    <h4>Grad-CAM</h4>
+
+                    <p>
+                        Visual explanation highlighting the image regions
+                        influencing AI predictions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="feature-card">
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    <h4>Diagnostic Report</h4>
+
+                    <p>
+                        Automatically generate downloadable prediction reports
+                        for clinical documentation.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="workflow">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>How It Works</h2>
+
+        </div>
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+
+                <div class="step-card">
+
+                    <h3>01</h3>
+
+                    <p>Upload Pap Smear Image</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="step-card">
+
+                    <h3>02</h3>
+
+                    <p>AI Processing</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="step-card">
+
+                    <h3>03</h3>
+
+                    <p>Disease Prediction</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="step-card">
+
+                    <h3>04</h3>
+
+                    <p>Generate Report</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= AI PERFORMANCE ================= -->
+
+<section class="performance-section" id="performance">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>AI Model Performance</h2>
+
+            <p>
+                Performance metrics of the EfficientNetB0 model used for cervical
+                cancer detection.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="performance-card">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h3>95%</h3>
+                    <p>Accuracy</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="performance-card">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h3>94%</h3>
+                    <p>Precision</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="performance-card">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <h3>93%</h3>
+                    <p>Recall</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="performance-card">
+                    <i class="fa-solid fa-medal"></i>
+                    <h3>94%</h3>
+                    <p>F1 Score</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= TECHNOLOGY STACK ================= -->
+
+<section class="tech-section" id="technology">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Technology Stack</h2>
+
+            <p>
+                Built using modern web technologies and deep learning frameworks
+                to deliver fast, accurate and reliable cervical cancer detection.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-6">
+                <div class="tech-card">
+                    <i class="fa-brands fa-python"></i>
+                    <h5>Python</h5>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="tech-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h5>TensorFlow</h5>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="tech-card">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h5>EfficientNetB0</h5>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="tech-card">
+                    <i class="fa-solid fa-camera"></i>
+                    <h5>OpenCV</h5>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="tech-card">
+                    <i class="fa-solid fa-database"></i>
+                    <h5>SQLite</h5>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="tech-card">
+                    <i class="fa-brands fa-html5"></i>
+                    <h5>HTML5</h5>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="tech-card">
+                    <i class="fa-brands fa-css3-alt"></i>
+                    <h5>CSS3</h5>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="tech-card">
+                    <i class="fa-brands fa-js"></i>
+                    <h5>JavaScript</h5>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= AI MODEL ARCHITECTURE ================= -->
+
+<section class="architecture-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>AI Prediction Workflow</h2>
+
+            <p>
+                From Pap smear image upload to AI-powered diagnosis in a few simple steps.
+            </p>
+
+        </div>
+
+        <div class="workflow-timeline">
+
+            <div class="workflow-item">
+                <div class="workflow-icon">
+                    <i class="fa-solid fa-upload"></i>
+                </div>
+                <h5>Upload Image</h5>
+                <p>Doctor uploads a Pap smear microscopic image.</p>
+            </div>
+
+            <div class="workflow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <div class="workflow-item">
+                <div class="workflow-icon">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <h5>Preprocessing</h5>
+                <p>Image is resized and prepared for analysis.</p>
+            </div>
+
+            <div class="workflow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <div class="workflow-item">
+                <div class="workflow-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h5>Deep Learning</h5>
+                <p>EfficientNetB0 predicts the cervical cell class.</p>
+            </div>
+
+            <div class="workflow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <div class="workflow-item">
+                <div class="workflow-icon">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+                <h5>Result & Report</h5>
+                <p>Prediction, confidence and PDF report are generated.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= KEY HIGHLIGHTS ================= -->
+
+<section class="highlights-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Key Highlights</h2>
+
+            <p>
+                Powerful features designed to support healthcare professionals
+                with fast and intelligent cervical cancer diagnosis.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="highlight-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h4>Fast Prediction</h4>
+                    <p>Generate AI predictions within seconds.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="highlight-card">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <h4>Reliable Results</h4>
+                    <p>Consistent diagnosis using deep learning.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="highlight-card">
+                    <i class="fa-solid fa-eye"></i>
+                    <h4>Explainable AI</h4>
+                    <p>Grad-CAM highlights important image regions.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="highlight-card">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <h4>PDF Reports</h4>
+                    <p>Automatic downloadable diagnostic reports.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="highlight-card">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h4>Doctor Friendly</h4>
+                    <p>Simple interface for quick clinical decisions.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="highlight-card">
+                    <i class="fa-solid fa-lock"></i>
+                    <h4>Secure System</h4>
+                    <p>Patient information is managed securely.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container text-center">
+
+        <h3>CerviScan AI</h3>
+
+        <p>
+            AI-Based Cervical Cancer Detection Using Deep Learning
+        </p>
+
+        <p>
+            © 2026 All Rights Reserved
+        </p>
+
+    </div>
+
+</footer>
+<!-- Scroll Top Button -->
+
+<button id="topBtn">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+{% endblock %}

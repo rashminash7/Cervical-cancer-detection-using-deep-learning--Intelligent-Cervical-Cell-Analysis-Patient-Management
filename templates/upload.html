@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Scan | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="login-card" style="max-width: 650px;">
+
+        <h1 class="login-title">
+            AI Cervical Cell Analysis
+        </h1>
+
+        <p style="text-align:center; margin-bottom:30px;">
+            Upload a Pap smear microscope image for AI-assisted
+            cervical cell classification.
+        </p>
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div class="mb-4">
+
+                <label>
+                    Select Pap Smear Image
+                </label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-microscope"></i>
+
+                    <input
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                <i class="fa-solid fa-brain"></i>
+
+                Analyze Image
+
+            </button>
+
+        </form>
+
+
+        <div class="register-link">
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,667 @@
+{% extends "base.html" %}
+
+{% block title %}Cell Morphology | CerviScan AI{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width:1180px;
+    margin:0 auto;
+    padding:35px 30px 60px;
+    font-family:Arial, sans-serif;
+">
+
+    <!-- HEADER -->
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:30px;
+        gap:20px;
+    ">
+
+        <div>
+
+            <div style="
+                color:#2563eb;
+                font-size:13px;
+                font-weight:700;
+                letter-spacing:1.5px;
+                margin-bottom:8px;
+            ">
+                CERVISCAN AI • CELL MORPHOLOGY
+            </div>
+
+            <h1 style="
+                margin:0;
+                font-size:38px;
+                color:#0f172a;
+            ">
+                Cell Morphology
+            </h1>
+
+            <p style="
+                margin-top:10px;
+                color:#64748b;
+                font-size:16px;
+            ">
+                Quantitative image-derived analysis of the detected cell region.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('prediction.analysis') }}"
+            style="
+                background:white;
+                color:#2563eb;
+                padding:13px 20px;
+                border-radius:12px;
+                text-decoration:none;
+                font-weight:600;
+                box-shadow:0 4px 15px rgba(15,23,42,.08);
+                white-space:nowrap;
+            "
+        >
+            ← Analysis Center
+        </a>
+
+    </div>
+
+
+    <!-- CLASSIFICATION SUMMARY -->
+    <div style="
+        background:white;
+        border-radius:22px;
+        padding:28px;
+        margin-bottom:28px;
+        box-shadow:0 8px 30px rgba(15,23,42,.08);
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:25px;
+    ">
+
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:20px;
+        ">
+
+            <div style="
+                width:64px;
+                height:64px;
+                border-radius:18px;
+                background:#eff6ff;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:28px;
+                color:#2563eb;
+            ">
+                🔬
+            </div>
+
+            <div>
+
+                <div style="
+                    color:#64748b;
+                    font-size:12px;
+                    font-weight:700;
+                    letter-spacing:1px;
+                ">
+                    AI CLASSIFICATION
+                </div>
+
+                <h2 style="
+                    margin:5px 0;
+                    color:#0f172a;
+                    font-size:28px;
+                ">
+                    {{ result.class }}
+                </h2>
+
+
+                {% if result.class in ["Parabasal", "Superficial-Intermediate"] %}
+
+                <div style="
+                    color:#15803d;
+                    font-weight:600;
+                ">
+                    ✓ Normal cell category
+                </div>
+
+                {% elif result.class == "Metaplastic" %}
+
+                <div style="
+                    color:#2563eb;
+                    font-weight:600;
+                ">
+                    ℹ Benign cell category
+                </div>
+
+                {% else %}
+
+                <div style="
+                    color:#dc2626;
+                    font-weight:600;
+                ">
+                    ⚠ Abnormal cell category
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div style="
+            text-align:right;
+        ">
+
+            <div style="
+                color:#64748b;
+                font-size:12px;
+                font-weight:700;
+                letter-spacing:1px;
+            ">
+                AI CONFIDENCE
+            </div>
+
+            <div style="
+                color:#2563eb;
+                font-size:32px;
+                font-weight:800;
+                margin-top:5px;
+            ">
+                {{ result.confidence }}%
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MORPHOLOGY SECTION -->
+    <div style="
+        background:white;
+        border-radius:22px;
+        padding:30px;
+        margin-bottom:28px;
+        box-shadow:0 8px 30px rgba(15,23,42,.08);
+    ">
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:25px;
+        ">
+
+            <div>
+
+                <div style="
+                    color:#2563eb;
+                    font-size:12px;
+                    font-weight:700;
+                    letter-spacing:1px;
+                ">
+                    COMPUTER VISION
+                </div>
+
+                <h2 style="
+                    margin:6px 0 0;
+                    color:#0f172a;
+                    font-size:25px;
+                ">
+                    Cell Measurements
+                </h2>
+
+            </div>
+
+            <div style="
+                color:#15803d;
+                font-weight:600;
+                font-size:14px;
+            ">
+                ● Analysis Complete
+            </div>
+
+        </div>
+
+
+        <!-- MEASUREMENT CARDS -->
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:18px;
+        ">
+
+
+            <!-- AREA -->
+            <div style="
+                border:1px solid #e2e8f0;
+                border-radius:16px;
+                padding:22px;
+                background:#f8fafc;
+            ">
+
+                <div style="font-size:25px;">📐</div>
+
+                <div style="
+                    color:#64748b;
+                    margin-top:12px;
+                    font-size:14px;
+                ">
+                    Estimated Area
+                </div>
+
+                <div style="
+                    color:#0f172a;
+                    font-size:24px;
+                    font-weight:700;
+                    margin-top:6px;
+                ">
+                    {% if morphology.cell_area is not none %}
+                        {{ morphology.cell_area }} px²
+                    {% else %}
+                        Not detected
+                    {% endif %}
+                </div>
+
+                <small style="color:#94a3b8;">
+                    Detected contour area
+                </small>
+
+            </div>
+
+
+            <!-- PERIMETER -->
+            <div style="
+                border:1px solid #e2e8f0;
+                border-radius:16px;
+                padding:22px;
+                background:#f8fafc;
+            ">
+
+                <div style="font-size:25px;">⭕</div>
+
+                <div style="
+                    color:#64748b;
+                    margin-top:12px;
+                    font-size:14px;
+                ">
+                    Perimeter
+                </div>
+
+                <div style="
+                    color:#0f172a;
+                    font-size:24px;
+                    font-weight:700;
+                    margin-top:6px;
+                ">
+                    {% if morphology.perimeter is not none %}
+                        {{ morphology.perimeter }} px
+                    {% else %}
+                        Not detected
+                    {% endif %}
+                </div>
+
+                <small style="color:#94a3b8;">
+                    Contour perimeter
+                </small>
+
+            </div>
+
+
+            <!-- DIAMETER -->
+            <div style="
+                border:1px solid #e2e8f0;
+                border-radius:16px;
+                padding:22px;
+                background:#f8fafc;
+            ">
+
+                <div style="font-size:25px;">↔️</div>
+
+                <div style="
+                    color:#64748b;
+                    margin-top:12px;
+                    font-size:14px;
+                ">
+                    Equivalent Diameter
+                </div>
+
+                <div style="
+                    color:#0f172a;
+                    font-size:24px;
+                    font-weight:700;
+                    margin-top:6px;
+                ">
+                    {% if morphology.diameter is not none %}
+                        {{ morphology.diameter }} px
+                    {% else %}
+                        Not detected
+                    {% endif %}
+                </div>
+
+                <small style="color:#94a3b8;">
+                    Area-equivalent diameter
+                </small>
+
+            </div>
+
+
+            <!-- CIRCULARITY -->
+            <div style="
+                border:1px solid #e2e8f0;
+                border-radius:16px;
+                padding:22px;
+                background:#f8fafc;
+            ">
+
+                <div style="font-size:25px;">◉</div>
+
+                <div style="
+                    color:#64748b;
+                    margin-top:12px;
+                    font-size:14px;
+                ">
+                    Circularity
+                </div>
+
+                <div style="
+                    color:#0f172a;
+                    font-size:24px;
+                    font-weight:700;
+                    margin-top:6px;
+                ">
+                    {% if morphology.circularity is not none %}
+                        {{ morphology.circularity }}
+                    {% else %}
+                        Not detected
+                    {% endif %}
+                </div>
+
+                <small style="color:#94a3b8;">
+                    Shape descriptor
+                </small>
+
+            </div>
+
+
+            <!-- WIDTH -->
+            <div style="
+                border:1px solid #e2e8f0;
+                border-radius:16px;
+                padding:22px;
+                background:#f8fafc;
+            ">
+
+                <div style="font-size:25px;">↔</div>
+
+                <div style="
+                    color:#64748b;
+                    margin-top:12px;
+                    font-size:14px;
+                ">
+                    Bounding Width
+                </div>
+
+                <div style="
+                    color:#0f172a;
+                    font-size:24px;
+                    font-weight:700;
+                    margin-top:6px;
+                ">
+                    {% if morphology.bounding_width is not none %}
+                        {{ morphology.bounding_width }} px
+                    {% else %}
+                        Not detected
+                    {% endif %}
+                </div>
+
+                <small style="color:#94a3b8;">
+                    Detected region width
+                </small>
+
+            </div>
+
+
+            <!-- HEIGHT -->
+            <div style="
+                border:1px solid #e2e8f0;
+                border-radius:16px;
+                padding:22px;
+                background:#f8fafc;
+            ">
+
+                <div style="font-size:25px;">↕</div>
+
+                <div style="
+                    color:#64748b;
+                    margin-top:12px;
+                    font-size:14px;
+                ">
+                    Bounding Height
+                </div>
+
+                <div style="
+                    color:#0f172a;
+                    font-size:24px;
+                    font-weight:700;
+                    margin-top:6px;
+                ">
+                    {% if morphology.bounding_height is not none %}
+                        {{ morphology.bounding_height }} px
+                    {% else %}
+                        Not detected
+                    {% endif %}
+                </div>
+
+                <small style="color:#94a3b8;">
+                    Detected region height
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- IMAGE ANALYSIS -->
+    <div style="
+        background:white;
+        border-radius:22px;
+        padding:30px;
+        margin-bottom:28px;
+        box-shadow:0 8px 30px rgba(15,23,42,.08);
+    ">
+
+        <div style="margin-bottom:25px;">
+
+            <div style="
+                color:#2563eb;
+                font-size:12px;
+                font-weight:700;
+                letter-spacing:1px;
+            ">
+                VISUAL ANALYSIS
+            </div>
+
+            <h2 style="
+                margin:6px 0 0;
+                color:#0f172a;
+                font-size:25px;
+            ">
+                Original Image & AI Attention
+            </h2>
+
+        </div>
+
+
+        <div style="
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:25px;
+        ">
+
+
+            <!-- ORIGINAL -->
+            <div style="
+                border:1px solid #e2e8f0;
+                border-radius:18px;
+                overflow:hidden;
+                background:#f8fafc;
+            ">
+
+                <div style="
+                    padding:18px 20px;
+                    background:white;
+                    border-bottom:1px solid #e2e8f0;
+                ">
+
+                    <h3 style="
+                        margin:0;
+                        color:#0f172a;
+                    ">
+                        🖼️ Original Image
+                    </h3>
+
+                    <span style="
+                        color:#64748b;
+                        font-size:13px;
+                    ">
+                        Uploaded Pap smear image
+                    </span>
+
+                </div>
+
+                <div style="
+                    padding:20px;
+                    text-align:center;
+                ">
+
+                    <img
+                        src="{{ url_for(
+                            'prediction.uploaded_image',
+                            filename=image_filename
+                        ) }}"
+                        alt="Original Pap smear image"
+                        style="
+                            width:100%;
+                            max-height:450px;
+                            object-fit:contain;
+                            border-radius:12px;
+                            display:block;
+                        "
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- GRAD CAM -->
+            <div style="
+                border:1px solid #bfdbfe;
+                border-radius:18px;
+                overflow:hidden;
+                background:#f8fafc;
+            ">
+
+                <div style="
+                    padding:18px 20px;
+                    background:#eff6ff;
+                    border-bottom:1px solid #bfdbfe;
+                ">
+
+                    <h3 style="
+                        margin:0;
+                        color:#0f172a;
+                    ">
+                        🔥 AI Attention Map
+                    </h3>
+
+                    <span style="
+                        color:#64748b;
+                        font-size:13px;
+                    ">
+                        Grad-CAM visualization
+                    </span>
+
+                </div>
+
+                <div style="
+                    padding:20px;
+                    text-align:center;
+                ">
+
+                    <img
+                        src="{{ url_for(
+                            'prediction.uploaded_image',
+                            filename=gradcam_filename
+                        ) }}"
+                        alt="Grad-CAM attention map"
+                        style="
+                            width:100%;
+                            max-height:450px;
+                            object-fit:contain;
+                            border-radius:12px;
+                            display:block;
+                        "
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DISCLAIMER -->
+    <div style="
+        background:#eff6ff;
+        border-left:4px solid #2563eb;
+        border-radius:12px;
+        padding:20px;
+        display:flex;
+        gap:15px;
+        align-items:flex-start;
+    ">
+
+        <div style="
+            font-size:22px;
+        ">
+            🛡️
+        </div>
+
+        <div>
+
+            <strong style="color:#0f172a;">
+                Measurement Notice
+            </strong>
+
+            <p style="
+                margin:6px 0 0;
+                color:#475569;
+                line-height:1.6;
+            ">
+                These measurements are image-derived computer-vision
+                estimates expressed in pixels. They are not calibrated
+                physical measurements and should not independently be
+                used to establish a clinical diagnosis.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

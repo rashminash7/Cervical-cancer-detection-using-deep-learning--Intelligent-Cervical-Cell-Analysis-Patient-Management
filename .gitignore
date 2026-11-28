@@ -1,0 +1,26 @@
+# Python environment
+venv/
+.venv/
+_pycache_/
+*.pyc
+
+# Private configuration
+.env
+instance/
+
+# Database and user data
+*.db
+*.sqlite3
+uploads/
+static/uploads/
+
+# Dataset
+dataset/
+data/
+
+# Editor and system files
+.vscode/
+.DS_Store
+_pycache_/
+instance/
+*.lnk
